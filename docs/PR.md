@@ -16,10 +16,10 @@ The Dude's final hint includes its existing map/building name, “UM Dunderstadt
 - `tests/campus-hunt-browser.cjs`: desktop (1280×800) and mobile (390×844) tests cover the full route, hints, optional marker, stamp eligibility, badge award and reset, and the toggle UI with controlled player/map fixtures.
 - JavaScript syntax checks and `git diff --check` pass.
 - All five stamp coordinates lie outside the surveyed building footprints. The Dude point has about 6.7 metres of wall clearance.
-- The author tested the draft's two-stop route and transportation feature in the rendered game and reported that they worked. The three added locations still need a rendered-game playthrough; headless software rendering previously remained on the city loading overlay.
+- The author tested both the draft and completed feature in the rendered game and reported that they worked. Headless software rendering previously remained on the city loading overlay; the author's in-game review supplies the rendered-world validation.
 
 Serve `Web/` on port 8765 and run `node tests/campus-hunt-browser.cjs` with Playwright available through `NODE_PATH` and Chromium installed. Tests do not add a build step or runtime dependencies to the game.
 
 ## Final review
 
-The design is in `DESIGN.md`. The draft milestone is preserved in commit `244ea99`; this update completes the five-stop scope. Before marking the PR ready, play through the new Burton Tower, Dude, and theater stops in the rendered game and confirm their collection points and the badge. Clue references include the existing Block M tradition and Kennedy's 1960 speech at the Union; campus names and geometry come from the existing game data.
+The design is in `DESIGN.md`. The draft milestone is preserved in commit `244ea99`; this update completes the five-stop scope. The author completed final in-game testing and reported that the feature looks good; the PR is ready for review. Clue references include the existing Block M tradition and Kennedy's 1960 speech at the Union; campus names and geometry come from the existing game data.
