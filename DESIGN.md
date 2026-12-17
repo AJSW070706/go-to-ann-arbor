@@ -8,7 +8,7 @@ Go To Ann Arbor lets players explore a detailed city on foot and in vehicles. Th
 
 A **Campus Scavenger Hunt** button opens a brief introduction and a Start button. The hunt consists of five ordered stops, with one active clue at a time. A compact quest panel displays the clue, collected stamps, and controls for hints and restarting. Players explore freely using the game's transportation modes, then approach each destination on foot and interact to collect its stamp. Collecting a stamp reveals the next clue. Completing all five stops displays an **Ann Arbor Explorer** badge and a completion message; players can restart the hunt to replay it.
 
-The proposed route is:
+The route is:
 
 | Stop | Initial clue concept |
 | --- | --- |
@@ -18,7 +18,7 @@ The proposed route is:
 | Duderstadt Center (“the Dude”) | “My nickname sounds like a person, but North Campus knows me as a place to create and study.” |
 | Michigan Theater | “Leave campus for a marquee where Ann Arbor's stories light up the screen.” |
 
-Four stops focus on campus, while the theater connects the hunt to the surrounding city. The North Campus stop encourages players to use transportation. Before implementation, verify that all destinations are represented and reachable, choose precise interaction coordinates, and verify the traditions and historical references. If a location is unavailable, replace it with a represented campus landmark. Place the Block M interaction beside the M so players do not have to step on it.
+Four stops focus on campus, while the theater connects the hunt to the surrounding city. The North Campus stop encourages players to use transportation. All five destinations use existing models. The Dude is labeled “UM Dunderstadt Center” in the game’s building data; its final hint includes that spelling. Its stamp sits outside the main building’s south side. Place the Block M interaction beside the M so players do not have to step on it.
 
 ## Optional hints
 

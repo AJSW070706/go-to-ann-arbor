@@ -1,23 +1,28 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { HuntState, DRAFT_STOPS } from '../Web/js/campus-hunt-state.js';
+import { HuntState, HUNT_STOPS } from '../Web/js/campus-hunt-state.js';
 
 test('hunt requires starting, ordered on-foot collection, and resets hints between stops', () => {
   const state = new HuntState();
-  assert.equal(state.collect(DRAFT_STOPS[0], 'person'), false);
+  assert.equal(state.collect(HUNT_STOPS[0], 'person'), false);
   state.start();
-  assert.equal(state.collect(DRAFT_STOPS[1], 'person'), false);
-  assert.equal(state.collect(DRAFT_STOPS[0], 'car'), false);
+  assert.equal(state.collect(HUNT_STOPS[1], 'person'), false);
+  assert.equal(state.collect(HUNT_STOPS[0], 'car'), false);
   for (let i = 0; i < 5; i++) state.revealHint();
   assert.equal(state.hintLevel, 3);
-  assert.equal(state.collect(DRAFT_STOPS[0], 'person'), true);
+  assert.equal(state.collect(HUNT_STOPS[0], 'person'), true);
   assert.equal(state.hintLevel, 0);
   assert.equal(state.completed, false);
-  assert.equal(state.collect(DRAFT_STOPS[0], 'person'), false);
-  assert.equal(state.collect(DRAFT_STOPS[1], 'person'), true);
+  assert.equal(state.collect(HUNT_STOPS[0], 'person'), false);
+  assert.equal(state.collect(HUNT_STOPS[1], 'person'), true);
+  assert.equal(state.completed, false);
+  for (const stop of HUNT_STOPS.slice(2)) {
+    assert.equal(state.completed, false);
+    assert.equal(state.collect(stop, 'person'), true);
+  }
   assert.equal(state.completed, true);
-  assert.equal(state.collect(DRAFT_STOPS[1], 'person'), false);
+  assert.equal(state.collect(HUNT_STOPS[1], 'person'), false);
   state.start();
   assert.equal(state.index, 0);
   assert.equal(state.hintLevel, 0);

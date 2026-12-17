@@ -20,7 +20,7 @@ const assert = require('node:assert/strict');
       });
       await page.getByRole('button', {name:'Campus Scavenger Hunt', exact:true}).click();
       await page.locator('#hunt-start').click();
-      assert.equal(await page.locator('#hunt-status').textContent(), 'Stop 1 of 2');
+      assert.equal(await page.locator('#hunt-status').textContent(), 'Stop 1 of 5');
       assert.equal(await page.locator('#hunt-collect').isDisabled(), true);
       assert.equal(await page.locator('#hunt-marker').isVisible(), false);
       for (let i=1;i<=3;i++) {
@@ -39,14 +39,32 @@ const assert = require('node:assert/strict');
       assert.equal(await page.locator('#hunt-collect').isDisabled(),true);
       await page.evaluate(()=>{fixtureCM.activeMode='person';hunt.update();});
       await page.locator('#hunt-collect').click();
-      assert.equal(await page.locator('#hunt-status').textContent(),'Stop 2 of 2');
+      assert.equal(await page.locator('#hunt-status').textContent(),'Stop 2 of 5');
       assert.equal(await page.locator('#hunt-hints li').count(),0);
       assert.equal(await page.evaluate(()=>fixtureMap.waypoint),null);
       await page.evaluate(()=>{fixtureCM.entity.position={x:648,z:470};hunt.update();});
       await page.locator('#hunt-collect').click();
-      assert.match(await page.locator('#hunt-status').textContent(),/Draft route complete/);
+      assert.equal(await page.locator('#hunt-badge').isVisible(),false);
+      const remaining = await page.evaluate(async () => {
+        const { HUNT_STOPS } = await import('/js/campus-hunt-state.js');
+        return HUNT_STOPS.slice(2);
+      });
+      for (const stop of remaining) {
+        for (let hint = 1; hint <= 3; hint++) {
+          await page.locator('#hunt-hint').click();
+          assert.equal(await page.locator('#hunt-hints li').count(),hint);
+        }
+        assert.equal(await page.locator('#hunt-marker').isVisible(),true);
+        assert.equal(await page.locator('#hunt-badge').isVisible(),false);
+        await page.evaluate(stop => { fixtureCM.entity.position={x:stop.x,z:stop.z}; hunt.update(); }, stop);
+        await page.locator('#hunt-collect').click();
+      }
+      assert.match(await page.locator('#hunt-status').textContent(),/Hunt complete/);
+      assert.equal(await page.locator('#hunt-badge').isVisible(),true);
+      assert.match(await page.locator('#hunt-stamps').textContent(),/Duderstadt Center/);
       await page.locator('#hunt-restart').click();
-      assert.equal(await page.locator('#hunt-status').textContent(),'Stop 1 of 2');
+      assert.equal(await page.locator('#hunt-badge').isVisible(),false);
+      assert.equal(await page.locator('#hunt-status').textContent(),'Stop 1 of 5');
       await page.evaluate(()=>document.getElementById('campus-hunt-panel').hidePopover());
       await page.getByRole('button',{name:'Travel options',exact:true}).click();
       assert.equal(await page.locator('#switch-here').isChecked(),true);

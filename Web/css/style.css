@@ -1842,3 +1842,12 @@ body.hud-minimized .hud-bottom-left:has(#wanted-stars.show) > :not(#wanted-stars
 .hunt-actions button { min-height: 44px; padding: 8px 12px; cursor: pointer; }
 .hunt-actions button:disabled { cursor: default; opacity: .5; }
 #travel-options input { margin-right: 8px; }
+
+.hunt-badge:not([hidden]) {
+  display: grid; justify-items: center; gap: 6px; padding: 18px 12px;
+  margin: 12px 0; border: 2px solid #ffcb05; border-radius: 14px;
+  color: #ffcb05; background: #00274c;
+}
+.hunt-badge-star { font-size: 36px; line-height: 1; }
+.hunt-badge strong { font-size: 20px; }
+.hunt-badge > :last-child { color: #fff; font-size: 13px; text-align: center; }
